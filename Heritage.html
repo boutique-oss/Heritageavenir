@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Héritage & Avenir">
+<title>Héritage & Avenir — Réception Compagnonique</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--bg:#0e0e0c;--bg2:#161614;--bg3:#1c1c19;
+--text:#f0efe8;--text2:rgba(240,239,232,.65);--text3:rgba(240,239,232,.35);
+--coral:#D85A30;--coral-l:#F0997B;--coral-bg:rgba(216,90,48,.08);
+--teal:#0F6E56;--teal-l:#1D9E75;--teal-bg:rgba(15,110,86,.08);
+--purple:#7F77DD;--purple-l:#AFA9EC;--purple-bg:rgba(127,119,221,.08);
+--amber:#BA7517;--amber-l:#EF9F27;--amber-bg:rgba(186,117,23,.08);
+--serif:'Cormorant Garamond',Georgia,serif;
+--sans:'DM Sans','Helvetica Neue',sans-serif;
+--radius:12px;
+}
+html,body{background:var(--bg);color:var(--text);font-family:var(--sans);overflow:hidden;height:100%;-webkit-tap-highlight-color:transparent}
+button{font-family:inherit;cursor:pointer}
+
+.app{display:flex;flex-direction:column;height:100vh;height:100dvh}
+.app-content{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
+
+/* Bottom nav */
+.nav-bar{display:flex;background:var(--bg2);border-top:1px solid rgba(255,255,255,.06);padding:10px 8px calc(20px + env(safe-area-inset-bottom));gap:4px;flex-shrink:0}
+.nav-btn{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border:none;background:transparent;color:var(--text3);font-size:11px;font-weight:500;border-radius:10px;transition:all .25s}
+.nav-btn.active{color:var(--text);background:rgba(255,255,255,.06)}
+.nav-btn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.5}
+
+/* Sections */
+.module{display:none;min-height:100%}
+.module.active{display:block}
+.section-full{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;padding:60px 32px;position:relative}
+.section-full::before{content:'';position:absolute;top:-80px;right:-80px;width:350px;height:350px;border-radius:50%;opacity:.04;filter:blur(80px);pointer-events:none}
+
+/* Tabs */
+.tab-bar{display:flex;gap:6px;padding:0 24px;margin-bottom:24px}
+.tab-btn{flex:1;padding:11px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);color:var(--text3);font-size:13px;font-weight:400;transition:all .2s}
+.tab-btn.active{font-weight:600}
+
+/* Cards */
+.card{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:var(--radius);padding:14px 16px;margin-bottom:8px}
+.card-accent{border-left:3px solid;border-radius:0}
+.placeholder-img{width:100%;aspect-ratio:16/9;border-radius:var(--radius);border:2px dashed;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;background:rgba(255,255,255,.02);font-size:13px;text-align:center;padding:20px}
+.placeholder-text{padding:14px 16px;background:rgba(255,255,255,.03);border-radius:10px;border-left:3px solid;font-size:14px;line-height:1.8;color:var(--text2)}
+
+/* Stats */
+.stat-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.stat-card{flex:1 1 130px;background:rgba(255,255,255,.05);border-radius:var(--radius);padding:18px 14px;text-align:center;border:1px solid rgba(255,255,255,.06)}
+.stat-val{font-size:32px;font-weight:800;line-height:1.1}
+.stat-label{font-size:12px;color:var(--text3);margin-top:6px;line-height:1.4}
+
+/* Cost bars */
+.cost-bar-wrap{margin-bottom:14px}
+.cost-bar-label{display:flex;justify-content:space-between;margin-bottom:5px;font-size:13px;color:var(--text2);font-weight:500}
+.cost-bars{display:flex;gap:6px}
+.cost-track{flex:1;height:22px;border-radius:4px;overflow:hidden;position:relative}
+.cost-fill{height:100%;border-radius:4px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;transition:width .6s ease}
+.cost-fill span{font-size:11px;font-weight:700;color:#fff}
+
+/* Carousel */
+.carousel-frame{width:100%;aspect-ratio:4/3;border-radius:var(--radius);border:2px dashed;background:rgba(255,255,255,.02);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;position:relative;overflow:hidden}
+.carousel-counter{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:4px 10px;border-radius:16px;font-weight:600}
+.carousel-nav{display:flex;align-items:center;gap:8px;margin-top:12px}
+.carousel-arrow{width:36px;height:36px;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:var(--text2);display:flex;align-items:center;justify-content:center;font-size:16px}
+.carousel-dots{display:flex;gap:4px;justify-content:center;margin-top:10px}
+.carousel-dot{width:8px;height:8px;border-radius:4px;border:none;background:rgba(255,255,255,.15);padding:0;transition:all .2s}
+.carousel-dot.active{width:20px}
+
+/* Material list */
+.mat-btn{width:100%;display:flex;align-items:center;gap:14px;text-align:left;color:var(--text);padding:13px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.02);margin-bottom:6px;transition:all .2s;font-size:14px}
+.mat-btn.open{border-color:rgba(15,110,86,.3);background:var(--teal-bg)}
+
+/* File row */
+.file-row{display:flex;align-items:center;gap:12px;padding:14px;border-radius:10px;border:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.02);margin-bottom:8px}
+.file-badge{width:42px;height:42px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+.file-dl{padding:8px 16px;border-radius:6px;border:none;color:#fff;font-size:12px;font-weight:600;flex-shrink:0;min-width:90px;transition:all .2s}
+
+/* Animations */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.fade-up{animation:fadeUp .5s ease both}
+
+/* Scroll dots (Module 1) */
+.scroll-dots{position:fixed;right:16px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:50;align-items:flex-end}
+.scroll-dot{width:10px;height:10px;border-radius:5px;border:none;background:rgba(255,255,255,.2);padding:0;transition:all .3s}
+.scroll-dot.active{width:24px}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+<div class="app-content" id="appContent">
+
+<!-- ==================== MODULE 1: LE MANIFESTE ==================== -->
+<div class="module active" id="mod-manifeste">
+<div class="scroll-dots" id="scrollDots"></div>
+
+<!-- Section 1: Le Problème -->
+<div class="section-full" id="sec-probleme" data-dot-color="var(--coral)" style="--accent:var(--coral)">
+<div style="position:absolute;top:-80px;right:-80px;width:350px;height:350px;border-radius:50%;background:var(--coral);opacity:.04;filter:blur(80px);pointer-events:none"></div>
+<div style="max-width:680px;margin:0 auto;width:100%;position:relative;z-index:1">
+<div style="display:flex;align-items:baseline;gap:14px;margin-bottom:8px">
+<span style="font-size:56px;font-weight:800;color:var(--coral);opacity:.2;line-height:1;font-family:var(--serif)">01</span>
+<span style="font-size:11px;text-transform:uppercase;letter-spacing:3px;color:var(--coral);font-weight:600">Le cycle de vie d'un fauteuil pétrosourcé</span>
+</div>
+<h2 style="font-size:28px;font-weight:700;margin-bottom:10px;line-height:1.25">Le problème</h2>
+<p style="font-size:18px;font-weight:500;color:var(--coral);margin-bottom:28px;line-height:1.4;font-family:var(--serif);font-style:italic">Un fauteuil conventionnel, c'est du pétrole qu'on s'assoit dessus.</p>
+
+<div class="stat-row">
+<div class="stat-card"><div class="stat-val" style="color:var(--coral)">50+<span style="font-size:16px;font-weight:400"> ans</span></div><div class="stat-label">durée de vie de la mousse PU en décharge</div></div>
+<div class="stat-card"><div class="stat-val" style="color:var(--coral)">96%</div><div class="stat-label">de gaz isolant dans la composition du PU</div></div>
+<div class="stat-card"><div class="stat-val" style="color:var(--coral)">5<span style="font-size:16px">e</span></div><div class="stat-label">famille de plastiques la plus produite au monde</div></div>
+</div>
+
+<div class="placeholder-text" style="border-color:var(--coral);margin-bottom:16px">[VOTRE TEXTE ICI] Décrivez le constat : la majorité des fauteuils contemporains utilisent des mousses polyuréthanes issues de la pétrochimie. Ces mousses, une fois en fin de vie, ne peuvent pas être fondues et remoulées comme un plastique classique.</div>
+<div class="placeholder-text" style="border-color:var(--coral);margin-bottom:24px">[VOTRE TEXTE ICI] Expliquez l'impact : les mousses PU se retrouvent en grande quantité dans les microplastiques océaniques. Résistantes et de très faible densité, elles se dispersent facilement dans la nature.</div>
+<div class="placeholder-img" style="border-color:var(--coral);color:var(--coral)">
+<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+[PHOTO : Décharge de meubles / Mousse PU dégradée]
+</div>
+</div>
+</div>
+
+<!-- Section 2: Le Faux Ami -->
+<div class="section-full" id="sec-fauxami" data-dot-color="var(--amber)" style="--accent:var(--amber)">
+<div style="position:absolute;top:-80px;right:-80px;width:350px;height:350px;border-radius:50%;background:var(--amber);opacity:.04;filter:blur(80px);pointer-events:none"></div>
+<div style="max-width:680px;margin:0 auto;width:100%;position:relative;z-index:1">
+<div style="display:flex;align-items:baseline;gap:14px;margin-bottom:8px">
+<span style="font-size:56px;font-weight:800;color:var(--amber);opacity:.2;line-height:1;font-family:var(--serif)">02</span>
+<span style="font-size:11px;text-transform:uppercase;letter-spacing:3px;color:var(--amber);font-weight:600">La mousse agglomérée n'est pas la solution</span>
+</div>
+<h2 style="font-size:28px;font-weight:700;margin-bottom:10px;line-height:1.25">Le faux ami</h2>
+<p style="font-size:18px;font-weight:500;color:var(--amber);margin-bottom:28px;line-height:1.4;font-family:var(--serif);font-style:italic">Copeaux + colle + pression = un bloc inséparable.</p>
+
+<div class="stat-row">
+<div class="stat-card"><div class="stat-val" style="color:var(--amber)">Broyée</div><div class="stat-label">la mousse est réduite en copeaux</div></div>
+<div class="stat-card"><div class="stat-val" style="color:var(--amber)">+ Colle</div><div class="stat-label">un adhésif lie les fragments entre eux</div></div>
+<div class="stat-card"><div class="stat-val" style="color:var(--amber)">= Bloc</div><div class="stat-label">un matériau composite impossible à séparer</div></div>
+</div>
+
+<div class="placeholder-text" style="border-color:var(--amber);margin-bottom:16px">[VOTRE TEXTE ICI] Expliquez le processus de fabrication de la mousse agglomérée (rebondie) : des chutes de mousse broyées sont liées avec un adhésif puis compressées. On présente cela comme du "recyclage", mais en réalité...</div>
+<div class="placeholder-text" style="border-color:var(--amber);margin-bottom:24px">[VOTRE TEXTE ICI] ...on crée un nouveau matériau composite dont les composants ne peuvent plus être séparés en fin de vie. C'est un recyclage en impasse.</div>
+<div class="placeholder-img" style="border-color:var(--amber);color:var(--amber)">
+<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+[PHOTO : Mousse agglomérée en coupe / Processus de fabrication]
+</div>
+</div>
+</div>
+
+<!-- Section 3: La Solution -->
+<div class="section-full" id="sec-solution" data-dot-color="var(--teal)" style="--accent:var(--teal)">
+<div style="position:absolute;top:-80px;right:-80px;width:350px;height:350px;border-radius:50%;background:var(--teal);opacity:.04;filter:blur(80px);pointer-events:none"></div>
+<div style="max-width:680px;margin:0 auto;width:100%;position:relative;z-index:1">
+<div style="display:flex;align-items:baseline;gap:14px;margin-bottom:8px">
+<span style="font-size:56px;font-weight:800;color:var(--teal);opacity:.2;line-height:1;font-family:var(--serif)">03</span>
+<span style="font-size:11px;text-transform:uppercase;letter-spacing:3px;color:var(--teal);font-weight:600">Le tapissier éco-concepteur</span>
+</div>
+<h2 style="font-size:28px;font-weight:700;margin-bottom:10px;line-height:1.25">La solution</h2>
+<p style="font-size:18px;font-weight:500;color:var(--teal);margin-bottom:28px;line-height:1.4;font-family:var(--serif);font-style:italic">Penser la fin dès le début. C'est ça, le Cradle-to-Cradle.</p>
+
+<div class="stat-row">
+<div class="stat-card"><div class="stat-val" style="color:var(--teal)">100%</div><div class="stat-label">des matériaux séparables en fin de vie</div></div>
+<div class="stat-card"><div class="stat-val" style="color:var(--teal)">0</div><div class="stat-label">colle irréversible dans l'assemblage</div></div>
+<div class="stat-card"><div class="stat-val" style="color:var(--teal)">&infin;</div><div class="stat-label">cycles de vie possibles pour chaque composant</div></div>
+</div>
+
+<div class="placeholder-text" style="border-color:var(--teal);margin-bottom:16px">[VOTRE TEXTE ICI] Présentez votre vision : un fauteuil dont chaque composant est identifiable, séparable et recyclable ou compostable.</div>
+<div class="placeholder-text" style="border-color:var(--teal);margin-bottom:24px">[VOTRE TEXTE ICI] Le tapissier de demain n'est plus seulement un exécutant manuel — il devient un éco-concepteur qui pense le cycle de vie complet de son assise.</div>
+<div class="placeholder-img" style="border-color:var(--teal);color:var(--teal)">
+<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+[PHOTO : Matériaux naturels / Votre fauteuil éco-conçu]
+</div>
+</div>
+</div>
+</div>
+
+<!-- ==================== MODULE 2: HUB OPEN SOURCE ==================== -->
+<div class="module" id="mod-opensource">
+<div style="padding:24px 24px 0;text-align:center">
+<div style="font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:3px;margin-bottom:6px">Heritage & Avenir — Module 2</div>
+<h1 style="font-size:24px;font-weight:700;margin-bottom:4px">Hub Open Source</h1>
+<p style="font-size:14px;color:var(--teal-l);font-style:italic;font-family:var(--serif);margin-bottom:20px">La recette complète, librement partageable</p>
+</div>
+<div class="tab-bar" id="m2tabs"></div>
+<div style="padding:0 24px 40px" id="m2content"></div>
+</div>
+
+<!-- ==================== MODULE 3: GALERIE & RENTABILITÉ ==================== -->
+<div class="module" id="mod-galerie">
+<div style="padding:24px 24px 0;text-align:center">
+<div style="font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:3px;margin-bottom:6px">Heritage & Avenir — Module 3</div>
+<h1 style="font-size:24px;font-weight:700;margin-bottom:4px">Galerie & Rentabilité</h1>
+<p style="font-size:14px;color:var(--amber-l);font-style:italic;font-family:var(--serif);margin-bottom:20px">Deux modèles, une même exigence d'excellence</p>
+</div>
+<div class="tab-bar" id="m3tabs"></div>
+<div style="padding:0 24px 40px" id="m3content"></div>
+</div>
+
+</div><!-- /app-content -->
+
+<!-- Bottom navigation bar -->
+<nav class="nav-bar" id="navBar">
+<button class="nav-btn active" data-mod="mod-manifeste">
+<svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+Manifeste
+</button>
+<button class="nav-btn" data-mod="mod-opensource">
+<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a15 15 0 010 20M12 2a15 15 0 000 20M2 12h20"/></svg>
+Open Source
+</button>
+<button class="nav-btn" data-mod="mod-galerie">
+<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+Galerie
+</button>
+</nav>
+</div><!-- /app -->
+
+<script>
+// ============ NAVIGATION ============
+const navBtns = document.querySelectorAll('.nav-btn');
+const modules = document.querySelectorAll('.module');
+const content = document.getElementById('appContent');
+
+function switchModule(id) {
+  modules.forEach(m => m.classList.remove('active'));
+  navBtns.forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelector(`[data-mod="${id}"]`).classList.add('active');
+  content.scrollTop = 0;
+  document.getElementById('scrollDots').style.display = id === 'mod-manifeste' ? 'flex' : 'none';
+}
+navBtns.forEach(b => b.addEventListener('click', () => switchModule(b.dataset.mod)));
+
+// ============ MODULE 1: SCROLL DOTS ============
+const sections = document.querySelectorAll('.section-full');
+const dotsEl = document.getElementById('scrollDots');
+sections.forEach((s, i) => {
+  const dot = document.createElement('button');
+  dot.className = 'scroll-dot' + (i === 0 ? ' active' : '');
+  dot.style.background = i === 0 ? getComputedStyle(s).getPropertyValue('--accent') : '';
+  dot.addEventListener('click', () => s.scrollIntoView({ behavior: 'smooth' }));
+  dotsEl.appendChild(dot);
+});
+const dots = dotsEl.querySelectorAll('.scroll-dot');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const idx = [...sections].indexOf(e.target);
+      dots.forEach((d, i) => {
+        d.classList.toggle('active', i === idx);
+        d.style.background = i === idx ? getComputedStyle(sections[idx]).getPropertyValue('--accent') : 'rgba(255,255,255,.2)';
+      });
+    }
+  });
+}, { threshold: 0.5, root: content });
+sections.forEach(s => obs.observe(s));
+
+// ============ MODULE 2: HUB OPEN SOURCE ============
+const M2_MATERIALS = [
+  { name:"Structure (fût)", material:"Bois certifié PEFC", recyclage:"Réutilisable / Compostable" },
+  { name:"Sangles", material:"Lin naturel", recyclage:"Compostable" },
+  { name:"Ressorts", material:"Acier", recyclage:"Recyclable à l'infini" },
+  { name:"Garnissage", material:"Crin végétal / Latex naturel", recyclage:"Compostable" },
+  { name:"Couche de confort", material:"Ouate de coton", recyclage:"Compostable" },
+  { name:"Couverture", material:"Tissu lin / Coton bio", recyclage:"Recyclable textile" },
+  { name:"Fixations", material:"Agrafes acier / Vis", recyclage:"Recyclable métal" },
+];
+const M2_FILES = [
+  { name:"Plans_structure_fut.pdf", size:"2.4 Mo", type:"PDF", desc:"Plans cotés du fût — face, profil, dessus" },
+  { name:"Gabarits_coupe_tissu.dxf", size:"1.1 Mo", type:"DXF", desc:"Gabarits de découpe tissu/cuir — CNC/traceur" },
+  { name:"Notice_assemblage.pdf", size:"850 Ko", type:"PDF", desc:"Notice pas-à-pas avec photos" },
+  { name:"Nomenclature_complete.pdf", size:"420 Ko", type:"PDF", desc:"Liste d'ingrédients + fournisseurs" },
+  { name:"Plans_structure_fut.dwg", size:"3.8 Mo", type:"DWG", desc:"Fichier AutoCAD exploitable en atelier" },
+];
+const M2_PLANS = [
+  { label:"Fût (structure)", desc:"[VOTRE IMAGE] Plan coté du fût" },
+  { label:"Gabarits de coupe", desc:"[VOTRE IMAGE] Gabarits découpe tissu/cuir" },
+  { label:"Assemblage", desc:"[VOTRE IMAGE] Éclaté de l'assemblage" },
+];
+const m2Tabs = ["Fiche d'identité","Vue 3D","Plans & gabarits","Téléchargements"];
+let m2Active = 0;
+
+function renderM2Tabs() {
+  const el = document.getElementById('m2tabs');
+  el.innerHTML = m2Tabs.map((t, i) => `<button class="tab-btn${i===m2Active?' active':''}" onclick="setM2Tab(${i})" style="${i===m2Active?'border-color:var(--teal);background:var(--teal-bg);color:var(--teal-l);font-weight:600':''}">${t}</button>`).join('');
+}
+function setM2Tab(i) { m2Active = i; renderM2Tabs(); renderM2Content(); }
+
+function renderM2Content() {
+  const el = document.getElementById('m2content');
+  if (m2Active === 0) {
+    let matHtml = M2_MATERIALS.map((m, i) => `<button class="mat-btn" onclick="this.classList.toggle('open');this.querySelector('.mat-detail').style.display=this.classList.contains('open')?'block':'none'">
+      <div style="flex:1"><div style="font-weight:600">${m.name}</div><div style="font-size:13px;color:var(--text2);margin-top:2px">${m.material}</div>
+      <div class="mat-detail" style="display:none;font-size:12px;color:var(--text3);margin-top:8px;line-height:1.6">Fin de vie : <span style="color:var(--teal-l);font-weight:500">${m.recyclage}</span><br><em style="color:var(--text3)">[Détail fournisseur, certification]</em></div></div>
+      <svg width="16" height="16" viewBox="0 0 16 16" style="flex-shrink:0"><path d="M4 6l4 4 4-4" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="1.5"/></svg></button>`).join('');
+    el.innerHTML = `
+      <div style="text-align:center;padding:20px;border:1px solid rgba(15,110,86,.2);border-radius:var(--radius);background:var(--teal-bg);margin-bottom:24px">
+        <div style="font-size:12px;color:var(--teal);text-transform:uppercase;letter-spacing:3px;font-weight:600;margin-bottom:6px">Fiche d'identité du meuble</div>
+        <div style="font-size:20px;font-weight:700;margin-bottom:2px">[Nom de votre modèle]</div>
+        <div style="font-size:12px;color:var(--text3)">Tapissier Décorateur — Réception Compagnonique</div>
+        <div style="width:100px;height:100px;margin:20px auto 12px;border:2px dashed var(--teal);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 7h10v10H7z" opacity=".3"/></svg>
+          <span style="font-size:10px;color:var(--teal)">QR Code</span>
+        </div>
+        <div style="font-size:11px;color:var(--text3)">Scannable pour identifier chaque composant</div>
+      </div>
+      <div style="font-size:12px;color:var(--text3);text-transform:uppercase;letter-spacing:2px;font-weight:600;margin-bottom:12px">Liste des ingrédients</div>
+      ${matHtml}`;
+  } else if (m2Active === 1) {
+    el.innerHTML = `
+      <div style="padding:14px;border-radius:var(--radius);background:var(--teal-bg);border:1px solid rgba(15,110,86,.15);text-align:center;margin-bottom:16px">
+        <div style="font-size:15px;font-weight:600;margin-bottom:4px">Modèle 3D interactif</div>
+        <div style="font-size:13px;color:var(--text2)">Glissez pour pivoter — pincez pour zoomer</div>
+      </div>
+      <div style="position:relative;width:100%;aspect-ratio:4/3;border-radius:var(--radius);overflow:hidden;border:1px solid rgba(255,255,255,.08);background:var(--bg2)">
+        <div id="loader3d" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;z-index:2;background:var(--bg2)">
+          <div style="width:32px;height:32px;border:3px solid rgba(255,255,255,.1);border-top-color:var(--teal);border-radius:50%;animation:spin 1s linear infinite"></div>
+          <span style="font-size:13px;color:var(--text3)">Chargement du modèle...</span>
+        </div>
+        <iframe src="https://gmail5573753.autodesk360.com/g/shares/SH28cd1QT2badd0ea72baee1da82fb180cfe?mode=embed" width="100%" height="100%" allowfullscreen style="border:none;position:absolute;inset:0" onload="document.getElementById('loader3d').style.display='none'"></iframe>
+      </div>
+      <div class="placeholder-text" style="border-color:var(--teal);margin-top:20px">[VOTRE TEXTE] Commentez les choix de conception de votre structure pour le jury.</div>
+      <div style="margin-top:10px;padding:10px 14px;border-radius:8px;background:var(--amber-bg);border:1px solid rgba(186,117,23,.15);font-size:12px;color:var(--text3)">Connexion wifi requise pour le modèle 3D.</div>`;
+  } else if (m2Active === 2) {
+    el.innerHTML = `
+      <div id="planTabs" style="display:flex;gap:6px;margin-bottom:20px">${M2_PLANS.map((p, i) => `<button class="tab-btn${i===0?' active':''}" style="${i===0?'border-color:var(--teal);background:var(--teal-bg);color:var(--teal-l);font-weight:600':''}" onclick="setPlan(${i})">${p.label}</button>`).join('')}</div>
+      <div class="placeholder-img" style="border-color:var(--teal);color:var(--teal);aspect-ratio:4/3;margin-bottom:20px" id="planView">
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="2" y="2" width="20" height="20" rx="3"/><circle cx="12" cy="12" r="4"/></svg>
+        <span>${M2_PLANS[0].desc}</span>
+      </div>
+      <div class="placeholder-text" style="border-color:var(--teal)">[VOTRE TEXTE] Décrivez ce plan au jury — cotes clés, choix techniques, assemblages.</div>`;
+  } else {
+    const fColors = { PDF:['rgba(226,75,74,.1)','#E24B4A'], DXF:['rgba(55,138,221,.1)','#378ADD'], DWG:['rgba(186,117,23,.1)','#BA7517'] };
+    el.innerHTML = `
+      <div style="padding:18px;border-radius:var(--radius);background:var(--teal-bg);border:1px solid rgba(15,110,86,.15);text-align:center;margin-bottom:24px">
+        <div style="font-size:17px;font-weight:700;margin-bottom:6px">Open Source = Libre accès</div>
+        <div style="font-size:13px;color:var(--text2)">Tous les fichiers sont librement téléchargeables par tout artisan ou centre de formation.</div>
+      </div>
+      ${M2_FILES.map((f, i) => {
+        const c = fColors[f.type] || fColors.PDF;
+        return `<div class="file-row">
+          <div class="file-badge" style="background:${c[0]};color:${c[1]}">${f.type}</div>
+          <div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:600">${f.name}</div><div style="font-size:12px;color:var(--text3)">${f.size} — ${f.desc}</div></div>
+          <button class="file-dl" style="background:var(--teal)" onclick="this.textContent='Téléchargé !';this.style.background='rgba(15,110,86,.15)';setTimeout(()=>{this.textContent='Télécharger';this.style.background='var(--teal)'},2000)">Télécharger</button>
+        </div>`;
+      }).join('')}
+      <div style="margin-top:16px;padding:12px;border-radius:8px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);font-size:12px;color:var(--text3);font-style:italic">Note soutenance : les boutons simulent le téléchargement. En version en ligne, les fichiers seront réellement disponibles.</div>`;
+  }
+}
+window.setPlan = function(i) {
+  document.getElementById('planView').querySelector('span').textContent = M2_PLANS[i].desc;
+  document.querySelectorAll('#planTabs .tab-btn').forEach((b, j) => {
+    b.className = 'tab-btn' + (j===i?' active':'');
+    b.style.cssText = j===i?'border-color:var(--teal);background:var(--teal-bg);color:var(--teal-l);font-weight:600':'';
+  });
+};
+renderM2Tabs();
+renderM2Content();
+
+// ============ MODULE 3: GALERIE & RENTABILITÉ ============
+const MODELS = [
+  {
+    label:"Modèle éco-sourcé", tagline:"Le laboratoire — votre vision", color:"var(--coral)", colorL:"var(--coral-l)",
+    etapes:["Structure du fût","Sanglage en lin","Mise en crin","Couche latex","Couverture tissu","Finitions"],
+    etapesDesc:["[PHOTO] Assemblage structure bois PEFC","[PHOTO] Sangles naturelles lin tressé","[PHOTO] Garnissage crin végétal","[PHOTO] Application latex naturel","[PHOTO] Mise en place tissu lin/coton bio","[PHOTO] Finitions et clouterie"],
+    mats:[{p:"Structure (fût)",d:"Bois PEFC / CNC",c:85},{p:"Garnissage",d:"Latex, crin, ressorts",c:120},{p:"Couverture",d:"Tissu lin recyclé",c:45},{p:"Fournitures",d:"Sangles, agrafes, ouate",c:35}],
+    heures:32, taux:35
+  },
+  {
+    label:"Modèle cuir haut de gamme", tagline:"La maîtrise — excellence technique", color:"var(--purple)", colorL:"var(--purple-l)",
+    etapes:["Structure du fût","Ressorts biconiques","Garnissage mousse HR","Travail du cuir","Capitonnage","Passepoil & finitions"],
+    etapesDesc:["[PHOTO] Menuiserie traditionnelle bois massif","[PHOTO] Guindage des ressorts","[PHOTO] Mousse HR profilée","[PHOTO] Découpe cuir pleine fleur","[PHOTO] Capitonnage complexe","[PHOTO] Passepoil et finitions manuelles"],
+    mats:[{p:"Structure (fût)",d:"Bois massif / trad.",c:110},{p:"Garnissage",d:"Mousses HR, profilés",c:65},{p:"Couverture",d:"Cuir pleine fleur",c:280},{p:"Fournitures",d:"Passepoil, fil, clous",c:40}],
+    heures:45, taux:35
+  }
+];
+
+const m3Tabs = ["Éco-sourcé","Cuir HG","Comparatif"];
+const m3Colors = ["var(--coral)","var(--purple)","var(--amber)"];
+let m3Active = 0;
+let carouselIdx = [0, 0];
+
+function renderM3Tabs() {
+  document.getElementById('m3tabs').innerHTML = m3Tabs.map((t, i) => `<button class="tab-btn${i===m3Active?' active':''}" onclick="setM3Tab(${i})" style="${i===m3Active?`border-color:${m3Colors[i]};background:rgba(255,255,255,.04);color:${m3Colors[i]};font-weight:600`:''}">${t}</button>`).join('');
+}
+function setM3Tab(i) { m3Active = i; renderM3Tabs(); renderM3Content(); }
+
+function renderM3Content() {
+  const el = document.getElementById('m3content');
+  if (m3Active < 2) {
+    const m = MODELS[m3Active];
+    const ci = carouselIdx[m3Active];
+    const total = m.etapes.length;
+    const coutMat = m.mats.reduce((s, x) => s + x.c, 0);
+    el.innerHTML = `
+      <div style="text-align:center;padding:18px;border-radius:var(--radius);background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);margin-bottom:20px">
+        <div style="font-size:19px;font-weight:700">${m.label}</div>
+        <div style="font-size:14px;color:${m.colorL};font-style:italic;font-family:var(--serif);margin-top:4px">${m.tagline}</div>
+      </div>
+      <div class="carousel-frame" style="border-color:${m.color}40;color:${m.color}">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        <span style="padding:0 20px;font-size:13px">${m.etapesDesc[ci]}</span>
+        <div class="carousel-counter">${ci+1} / ${total}</div>
+      </div>
+      <div class="carousel-nav">
+        <button class="carousel-arrow" onclick="moveCarousel(${m3Active},-1)"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+        <div style="flex:1;text-align:center"><div style="font-size:14px;font-weight:600">${m.etapes[ci]}</div><div style="font-size:12px;color:var(--text3);margin-top:2px">Étape ${ci+1} sur ${total}</div></div>
+        <button class="carousel-arrow" onclick="moveCarousel(${m3Active},1)"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+      </div>
+      <div class="carousel-dots">${m.etapes.map((_, i) => `<button class="carousel-dot${i===ci?' active':''}" style="${i===ci?`width:20px;background:${m.color}`:''}" onclick="jumpCarousel(${m3Active},${i})"></button>`).join('')}</div>
+      <div style="font-size:12px;color:var(--text3);text-transform:uppercase;letter-spacing:2px;font-weight:600;margin:28px 0 12px">Détail des matériaux</div>
+      ${m.mats.map(mat => `<div class="card" style="display:flex;justify-content:space-between;align-items:center">
+        <div><div style="font-weight:600">${mat.p}</div><div style="font-size:12px;color:var(--text3)">${mat.d}</div></div>
+        <div style="font-size:16px;font-weight:700;color:${m.color}">${mat.c} &euro;</div>
+      </div>`).join('')}
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;border-color:${m.color}30;background:rgba(255,255,255,.03);margin-top:4px">
+        <div><div style="font-weight:600">Main d'oeuvre</div><div style="font-size:12px;color:var(--text3)">${m.heures}h &times; ${m.taux} &euro;/h</div></div>
+        <div style="font-size:16px;font-weight:700;color:${m.color}">${m.heures*m.taux} &euro;</div>
+      </div>
+      <div class="placeholder-text" style="border-color:${m.color};margin-top:20px">[VOTRE TEXTE] Décrivez les difficultés, les choix techniques, ce que vous avez appris.</div>`;
+  } else {
+    const eco = MODELS[0], cuir = MODELS[1];
+    const cme = eco.mats.reduce((s,x)=>s+x.c,0), cmc = cuir.mats.reduce((s,x)=>s+x.c,0);
+    const moe = eco.heures*eco.taux, moc = cuir.heures*cuir.taux;
+    const te = cme+moe, tc = cmc+moc;
+    const postes = ["Structure (fût)","Garnissage","Couverture","Fournitures"];
+    const maxMat = Math.max(...eco.mats.map(m=>m.c),...cuir.mats.map(m=>m.c));
+    const maxMo = Math.max(moe, moc);
+
+    function bar(label, va, vb, mx) {
+      return `<div class="cost-bar-wrap"><div class="cost-bar-label"><span>${label}</span></div><div class="cost-bars">
+        <div class="cost-track" style="background:rgba(216,90,48,.12)"><div class="cost-fill" style="width:${(va/mx)*100}%;background:var(--coral)"><span>${va} &euro;</span></div></div>
+        <div class="cost-track" style="background:rgba(127,119,221,.12)"><div class="cost-fill" style="width:${(vb/mx)*100}%;background:var(--purple)"><span>${vb} &euro;</span></div></div>
+      </div></div>`;
+    }
+    el.innerHTML = `
+      <div style="text-align:center;margin-bottom:24px"><div style="font-size:12px;color:var(--amber);text-transform:uppercase;letter-spacing:3px;font-weight:600;margin-bottom:4px">Analyse financière</div><div style="font-size:20px;font-weight:700">Tableau de bord comparatif</div></div>
+      <div style="display:flex;gap:12px;margin-bottom:20px">
+        <div style="flex:1;display:flex;align-items:center;gap:8px"><div style="width:12px;height:12px;border-radius:3px;background:var(--coral)"></div><span style="font-size:13px;color:var(--text2)">Éco-sourcé</span></div>
+        <div style="flex:1;display:flex;align-items:center;gap:8px"><div style="width:12px;height:12px;border-radius:3px;background:var(--purple)"></div><span style="font-size:13px;color:var(--text2)">Cuir haut de gamme</span></div>
+      </div>
+      <div style="font-size:12px;color:var(--text3);text-transform:uppercase;letter-spacing:2px;font-weight:600;margin-bottom:10px">Coût par poste</div>
+      ${postes.map((p, i) => bar(p, eco.mats[i].c, cuir.mats[i].c, maxMat)).join('')}
+      <div style="border-top:1px solid rgba(255,255,255,.06);padding-top:16px;margin:6px 0 16px">
+        <div style="font-size:12px;color:var(--text3);text-transform:uppercase;letter-spacing:2px;font-weight:600;margin-bottom:10px">Main d'oeuvre</div>
+        ${bar(`Heures (éco: ${eco.heures}h / cuir: ${cuir.heures}h)`, moe, moc, maxMo)}
+      </div>
+      <div style="display:flex;gap:12px;margin-bottom:20px">
+        <div style="flex:1;padding:18px 14px;border-radius:var(--radius);background:var(--coral-bg);border:1px solid rgba(216,90,48,.2);text-align:center">
+          <div style="font-size:12px;color:var(--coral-l);font-weight:600;margin-bottom:6px">Coût total éco-sourcé</div>
+          <div style="font-size:30px;font-weight:800;color:var(--coral)">${te} &euro;</div>
+          <div style="font-size:11px;color:var(--text3);margin-top:4px">Mat. ${cme} &euro; + MO ${moe} &euro;</div>
+        </div>
+        <div style="flex:1;padding:18px 14px;border-radius:var(--radius);background:var(--purple-bg);border:1px solid rgba(127,119,221,.2);text-align:center">
+          <div style="font-size:12px;color:var(--purple-l);font-weight:600;margin-bottom:6px">Coût total cuir HG</div>
+          <div style="font-size:30px;font-weight:800;color:var(--purple)">${tc} &euro;</div>
+          <div style="font-size:11px;color:var(--text3);margin-top:4px">Mat. ${cmc} &euro; + MO ${moc} &euro;</div>
+        </div>
+      </div>
+      <div style="padding:14px;border-radius:10px;background:var(--amber-bg);border:1px solid rgba(186,117,23,.15)">
+        <div style="font-size:13px;font-weight:600;color:var(--amber-l);margin-bottom:6px">Analyse pour le jury</div>
+        <div style="font-size:13px;color:var(--text2);line-height:1.7">[VOTRE TEXTE] Commentez l'écart. Le modèle éco est-il compétitif ? Le surcoût matières est-il compensé par le gain de temps ? Quelle marge applicable ?</div>
+      </div>
+      <div style="margin-top:12px;padding:10px;border-radius:8px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);font-size:11px;color:var(--text3);font-style:italic">Montants placeholders — remplacez dans le code source (tableau MODELS).</div>`;
+  }
+}
+window.moveCarousel = function(model, dir) {
+  const total = MODELS[model].etapes.length;
+  carouselIdx[model] = (carouselIdx[model] + dir + total) % total;
+  renderM3Content();
+};
+window.jumpCarousel = function(model, i) {
+  carouselIdx[model] = i;
+  renderM3Content();
+};
+renderM3Tabs();
+renderM3Content();
+</script>
+</body>
+</html>
